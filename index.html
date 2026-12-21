@@ -90,16 +90,20 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .rules{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .rules li{padding-left:16px;border-left:3px solid var(--brand2)}
 .rules b{color:var(--brand2)}
+.location{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 16px;line-height:1.55}
+.location strong{display:block;margin-bottom:4px}
 @media(max-width:760px){.main{grid-template-columns:1fr}}
 </style>
 <div class="wrap main">
   <section class="card" aria-labelledby="rules-h">
     <h2 id="rules-h" data-t="rulesTitle">重要須知</h2>
+    <div class="location"><strong data-t="locationTitle">店址</strong><span>食在永續消費合作社<br>慈濟大學和敬樓1樓A110室<br>970, Hualien County, Hualien City, Guoqing Village, Section 3, Zhongyang Rd, 701號福田樓1樓</span></div>
     <ul class="rules">
       <li data-t="r1" data-html>本抵用券<b>僅限參與本次活動的參加者</b>使用。</li>
       <li data-t="r2" data-html>每位參加者<b>只能領取並使用一次</b>。</li>
       <li data-t="r3" data-html>抵用券<b>啟用後一小時內有效</b>。</li>
       <li data-t="r4" data-html>請<b>人已在店內、準備結帳時</b>才啟用。</li>
+      <li data-t="r5" data-html>結帳時請向店員出示<b>正在倒數的抵用券畫面</b>。</li>
     </ul>
   </section>
 
@@ -177,7 +181,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .vt .vid{font-family:Manrope,system-ui,sans-serif;font-size:1.5rem;letter-spacing:.04em}
 .vt.void{filter:grayscale(1)}
 .stamp{position:absolute;right:16px;top:44%;transform:rotate(-14deg);border:4px solid var(--bad);color:var(--bad);font-weight:900;font-size:1.8rem;padding:2px 14px;border-radius:10px}
-.vnote{color:#fff;text-align:center;font-size:.85rem;margin:16px 20px 0;opacity:.92}
+.vnote{color:#fff;text-align:center;font-size:1.05rem;font-weight:800;margin:16px 20px 0;opacity:.96}
 .vlang{text-align:center;margin-top:14px}.vlang button{background:none;border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;min-height:40px;padding:0 18px;font-weight:700;cursor:pointer}
 .vback{display:block;margin:16px auto 0;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;min-height:44px;padding:0 20px;font-weight:700;cursor:pointer}
 </style>
@@ -253,9 +257,9 @@ const T = {
   zh: {
     store: '慈濟合作社', storeAlt: 'Tzu Chi Cooperative', kind: '數位購物抵用券', heroTitle: '歡迎來到慈濟合作社',
     heroSub: '您符合資格領取一張 NT$100 數位購物抵用券。請先閱讀下方須知，到店結帳時再啟用。',
-    validFor: '有效時間', oneHour: '啟用後 60 分鐘', rulesTitle: '重要須知',
+    validFor: '有效時間', oneHour: '啟用後 60 分鐘', rulesTitle: '重要須知', locationTitle: '店址',
     r1: '本抵用券<b>僅限參與本次活動的參加者</b>使用。', r2: '每位參加者<b>只能領取並使用一次</b>。',
-    r3: '抵用券<b>啟用後一小時內有效</b>。', r4: '請<b>人已在店內、準備結帳時</b>才啟用。',
+    r3: '抵用券<b>啟用後一小時內有效</b>。', r4: '請<b>人已在店內、準備結帳時</b>才啟用。', r5: '結帳時請向店員出示<b>正在倒數的抵用券畫面</b>。',
     claimTitle: '領取抵用券', nameLabel: '姓名', namePh: '請輸入您的姓名', readRules: '我已閱讀並了解須知',
     next: '下一步', nextHint: '按下一步不會開始計時。', enterName: '請輸入姓名。', viewMine: '查看我的抵用券',
     notEligible: '很抱歉，您不符合本次活動的領券資格。', claimed: '此抵用券已經領取，無法重複使用。',
@@ -265,7 +269,7 @@ const T = {
     atStore: '我現在已經在店內，準備結帳', submit: '送出並啟用抵用券', back: '返回',
     timeLeft: '剩餘時間', nowIs: '現在時間', expired: '此抵用券已過期。', stampExpired: '已過期',
     vId: '抵用券編號', vAct: '啟用時間', vExp: '到期時間',
-    showStaff: '請將此畫面出示給店員。重新整理不會重設計時。', toHome: '回到首頁',
+    showStaff: '請將這張抵用券及正在倒數的計時畫面出示給店員。重新整理不會重設計時。', toHome: '回到首頁',
     redeemedTitle: '已兌換名單', count: (a, b) => `${a} / ${b} 人已兌換`, none: '目前還沒有人兌換。',
     active: '使用中', over: '已過期', at: '兌換時間',
     sharedNote: '名單即時更新，所有人看到的都一樣。', localNote: '示範模式：名單只記錄在這台裝置上。',
@@ -274,9 +278,9 @@ const T = {
   en: {
     store: 'Tzu Chi Cooperative', storeAlt: '慈濟合作社', kind: 'Digital shopping voucher', heroTitle: 'Welcome to Tzu Chi Cooperative',
     heroSub: 'You are eligible for one NT$100 digital shopping voucher. Read the notice below and activate it only when you are paying at the store.',
-    validFor: 'Valid for', oneHour: '60 minutes after activation', rulesTitle: 'Important notice',
+    validFor: 'Valid for', oneHour: '60 minutes after activation', rulesTitle: 'Important notice', locationTitle: 'Store address',
     r1: 'This voucher is <b>only for the participants of our activity</b>.', r2: 'Each participant can <b>claim and use it only once</b>.',
-    r3: 'The voucher is <b>valid for one hour after activation</b>.', r4: 'Activate it <b>only when you are at the store and ready to pay</b>.',
+    r3: 'The voucher is <b>valid for one hour after activation</b>.', r4: 'Activate it <b>only when you are at the store and ready to pay</b>.', r5: 'At checkout, show the cashier <b>the voucher screen with its running timer</b>.',
     claimTitle: 'Claim your voucher', nameLabel: 'Name', namePh: 'Enter your name', readRules: 'I have read and understood the notice',
     next: 'Next', nextHint: 'Pressing Next does not start the timer.', enterName: 'Please enter your name.', viewMine: 'View my voucher',
     notEligible: 'Sorry, you are not eligible for this voucher.', claimed: 'This voucher has already been claimed and cannot be used again.',
@@ -286,7 +290,7 @@ const T = {
     atStore: 'I am at the store now and ready to pay', submit: 'Submit and activate voucher', back: 'Back',
     timeLeft: 'Time left', nowIs: 'Current time', expired: 'This voucher has expired.', stampExpired: 'EXPIRED',
     vId: 'Voucher ID', vAct: 'Activated', vExp: 'Expires',
-    showStaff: 'Show this screen to the cashier. Refreshing will not reset the timer.', toHome: 'Back to home',
+    showStaff: 'Show this voucher and its running timer to the cashier. Refreshing will not reset the timer.', toHome: 'Back to home',
     redeemedTitle: 'Redeemed', count: (a, b) => `${a} of ${b} redeemed`, none: 'Nobody has redeemed yet.',
     active: 'Active', over: 'Expired', at: 'Redeemed at',
     sharedNote: 'This list updates live and is the same for everyone.', localNote: 'Demo mode: this list is saved on this device only.',

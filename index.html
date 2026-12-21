@@ -52,7 +52,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
 <main id="home">
 <style>
-.hero{background:var(--brand);color:#fff;padding:28px 0 56px}
+.hero{background:var(--brand);color:#fff;padding:28px 0 56px;position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:'';position:absolute;z-index:-1;inset:0 0 0 42%;background:linear-gradient(90deg,var(--brand) 0%,rgba(15,92,77,.72) 28%,rgba(15,92,77,.58) 100%),url('store-photo.png') center/cover no-repeat;opacity:.72}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
 .hero h1{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:900;letter-spacing:-.01em}
 .hero p{font-size:1.1rem;opacity:.9;margin:14px 0 0;max-width:34em}
@@ -90,14 +91,13 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .rules{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .rules li{padding-left:16px;border-left:3px solid var(--brand2)}
 .rules b{color:var(--brand2)}
-.location{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 16px;line-height:1.55}
+.location{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;line-height:1.6;box-shadow:0 6px 20px rgba(15,60,50,.05)}
 .location strong{display:block;margin-bottom:4px}
 @media(max-width:760px){.main{grid-template-columns:1fr}}
 </style>
 <div class="wrap main">
   <section class="card" aria-labelledby="rules-h">
     <h2 id="rules-h" data-t="rulesTitle">重要須知</h2>
-    <div class="location"><strong data-t="locationTitle">店址</strong><span>食在永續消費合作社<br>慈濟大學和敬樓1樓A110室<br>970, Hualien County, Hualien City, Guoqing Village, Section 3, Zhongyang Rd, 701號福田樓1樓</span></div>
     <ul class="rules">
       <li data-t="r1" data-html>本抵用券<b>僅限參與本次活動的參加者</b>使用。</li>
       <li data-t="r2" data-html>每位參加者<b>只能領取並使用一次</b>。</li>
@@ -149,6 +149,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <button class="btn ghost" id="back" data-t="back">返回</button>
     </div>
   </section>
+  <section class="location"><strong data-t="locationTitle">店址</strong><span>食在永續消費合作社<br>慈濟大學和敬樓1樓A110室<br>970, Hualien County, Hualien City, Guoqing Village, Section 3, Zhongyang Rd, 701號福田樓1樓</span></section>
 </div>
 </main>
 

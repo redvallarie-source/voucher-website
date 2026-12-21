@@ -34,7 +34,7 @@ window.VOUCHER_CONFIG = {
 header{background:var(--brand);color:#fff;padding-top:env(safe-area-inset-top)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800}
-.logo i{width:34px;height:34px;border-radius:9px;background:#fff;color:var(--brand);display:grid;place-items:center;font-style:normal;font-family:Manrope,system-ui,sans-serif;font-size:.8rem;font-weight:800}
+.logo img{width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:3px}
 .logo small{display:block;font-weight:500;font-size:.75rem;opacity:.8;font-family:Manrope}
 .lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
 .lang button{border:0;background:none;color:#fff;font-weight:700;min-height:38px;min-width:52px;border-radius:999px;cursor:pointer}
@@ -42,7 +42,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 </style>
 <header>
   <div class="wrap">
-    <div class="logo"><i>TC</i><div><span data-t="store">慈濟合作社</span><small data-t="storeAlt">Tzu Chi Cooperative</small></div></div>
+    <div class="logo"><img src="cooperative-logo.png" alt="Tzu Chi logo"><div><span data-t="store">慈濟合作社</span><small data-t="storeAlt">Tzu Chi Cooperative</small></div></div>
     <div class="lang" role="group" aria-label="Language">
       <button id="lang-zh" aria-pressed="true">中文</button>
       <button id="lang-en" aria-pressed="false">EN</button>
@@ -91,8 +91,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .rules{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .rules li{padding-left:16px;border-left:3px solid var(--brand2)}
 .rules b{color:var(--brand2)}
-.location{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;line-height:1.6;box-shadow:0 6px 20px rgba(15,60,50,.05)}
-.location strong{display:block;margin-bottom:4px}
+.location{grid-column:auto;background:var(--soft);border:2px solid var(--brand2);border-radius:16px;padding:20px 22px;line-height:1.7;box-shadow:0 8px 24px rgba(15,60,50,.12);font-size:1.02rem}
+.location strong{display:block;margin-bottom:8px;color:var(--brand2);font-size:1.15rem}
 @media(max-width:760px){.main{grid-template-columns:1fr}}
 </style>
 <div class="wrap main">
@@ -106,6 +106,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <li data-t="r5" data-html>結帳時請向店員出示<b>正在倒數的抵用券畫面</b>。</li>
     </ul>
   </section>
+  <section class="location"><strong data-t="locationTitle">店址</strong><span>食在永續消費合作社<br>慈濟大學和敬樓1樓A110室<br>970, Hualien County, Hualien City, Guoqing Village, Section 3, Zhongyang Rd, 701號福田樓1樓</span></section>
 
   <style>
   .field label{display:block;font-weight:700;margin-bottom:6px}
@@ -149,7 +150,6 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <button class="btn ghost" id="back" data-t="back">返回</button>
     </div>
   </section>
-  <section class="location"><strong data-t="locationTitle">店址</strong><span>食在永續消費合作社<br>慈濟大學和敬樓1樓A110室<br>970, Hualien County, Hualien City, Guoqing Village, Section 3, Zhongyang Rd, 701號福田樓1樓</span></section>
 </div>
 </main>
 

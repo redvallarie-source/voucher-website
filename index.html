@@ -52,8 +52,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
 <main id="home">
 <style>
-.hero{background:var(--brand);color:#fff;padding:28px 0 56px;position:relative;isolation:isolate;overflow:hidden}
-.hero::before{content:'';position:absolute;z-index:-1;inset:0 0 0 42%;background:linear-gradient(90deg,var(--brand) 0%,rgba(15,92,77,.72) 28%,rgba(15,92,77,.58) 100%),url('store-photo.png') center/cover no-repeat;opacity:.72}
+.hero{background:var(--brand);color:#fff;padding:28px 0 56px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
 .hero h1{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:900;letter-spacing:-.01em}
 .hero p{font-size:1.1rem;opacity:.9;margin:14px 0 0;max-width:34em}
@@ -91,8 +90,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .rules{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .rules li{padding-left:16px;border-left:3px solid var(--brand2)}
 .rules b{color:var(--brand2)}
-.location{grid-column:auto;background:var(--soft);border:2px solid var(--brand2);border-radius:16px;padding:20px 22px;line-height:1.7;box-shadow:0 8px 24px rgba(15,60,50,.12);font-size:1.02rem}
+.location{grid-column:1/-1;background:var(--soft);border:2px solid var(--brand2);border-radius:16px;padding:20px 22px;line-height:1.7;box-shadow:0 8px 24px rgba(15,60,50,.12);font-size:1.02rem}
 .location strong{display:block;margin-bottom:8px;color:var(--brand2);font-size:1.15rem}
+.store-photo{grid-column:1/-1;display:block;width:100%;height:clamp(220px,40vw,440px);object-fit:cover;object-position:center 55%;border-radius:18px;box-shadow:0 10px 28px rgba(15,60,50,.14)}
 @media(max-width:760px){.main{grid-template-columns:1fr}}
 </style>
 <div class="wrap main">
@@ -106,8 +106,6 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <li data-t="r5" data-html>結帳時請向店員出示<b>正在倒數的抵用券畫面</b>。</li>
     </ul>
   </section>
-  <section class="location"><strong data-t="locationTitle">店址</strong><span>食在永續消費合作社<br>慈濟大學和敬樓1樓A110室<br>970, Hualien County, Hualien City, Guoqing Village, Section 3, Zhongyang Rd, 701號福田樓1樓</span></section>
-
   <style>
   .field label{display:block;font-weight:700;margin-bottom:6px}
   .field input{width:100%;font-size:1.1rem;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
@@ -150,6 +148,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <button class="btn ghost" id="back" data-t="back">返回</button>
     </div>
   </section>
+  <section class="location"><strong data-t="locationTitle">店址</strong><span>食在永續消費合作社<br>慈濟大學和敬樓1樓A110室<br>970, Hualien County, Hualien City, Guoqing Village, Section 3, Zhongyang Rd, 701號福田樓1樓</span></section>
+  <img class="store-photo" src="store-photo.png" alt="食在永續消費合作社店內">
 </div>
 </main>
 

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>慈濟合作社 NT$100 抵用券</title>
+<meta name="claude:search" content="A bilingual (Traditional Chinese and English) website where registered participants claim a NT$100 shopping voucher at a campus cooperative. A visitor reads the rules, types their name, confirms a one-hour warning and gets a voucher with a very large countdown timer that turns orange and red. The bottom of the page lists who has already redeemed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#0e1a17);--card:light-dark(#fff,#16241f);--ink:light-dark(#14211d,#eef3f1);--muted:light-dark(#5d6b67,#9fb0ab);--line:light-dark(#e3e6e1,#27382f);--brand:#0f5c4d;--brand2:#16806a;--soft:light-dark(#e4f1ec,#1c3029);--warn:#e8860c;--bad:#d33a2c;--warnbg:light-dark(#fff4e2,#33260f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC','Manrope',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ===== SHARED DATABASE SETTINGS =====
+   Paste your Supabase Project URL and anon/publishable key here.
+   Leave both empty and the page runs in demo mode (saved on one phone only). */
+window.VOUCHER_CONFIG = {
+  SUPABASE_URL: '',
+  SUPABASE_KEY: ''
+};
+</script>
+</head>
+<body>
+
+<style>
+header{background:var(--brand);color:#fff;padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo i{width:34px;height:34px;border-radius:9px;background:#fff;color:var(--brand);display:grid;place-items:center;font-style:normal;font-family:Manrope,system-ui,sans-serif;font-size:.8rem;font-weight:800}
+.logo small{display:block;font-weight:500;font-size:.75rem;opacity:.8;font-family:Manrope}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;font-weight:700;min-height:38px;min-width:52px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--brand)}
+</style>
+<header>
+  <div class="wrap">
+    <div class="logo"><i>TC</i><div><span data-t="store">慈濟合作社</span><small data-t="storeAlt">Tzu Chi Cooperative</small></div></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-zh" aria-pressed="true">中文</button>
+      <button id="lang-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+<style>
+.hero{background:var(--brand);color:#fff;padding:28px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:900;letter-spacing:-.01em}
+.hero p{font-size:1.1rem;opacity:.9;margin:14px 0 0;max-width:34em}
+.ticket-art{background:#fff;color:var(--brand);border-radius:22px;padding:26px 26px 22px;transform:rotate(-3deg);box-shadow:0 24px 60px rgba(0,0,0,.28);position:relative}
+.ticket-art .k{font-size:.85rem;font-weight:700;color:#5d6b67}
+.ticket-art .amt{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(3.4rem,10vw,5.4rem);line-height:1;margin:8px 0}
+.ticket-art .amt span{font-size:.4em;vertical-align:.9em;margin-right:4px}
+.ticket-art .perf{border-top:2px dashed #dfe5e1;margin:16px -26px 12px;position:relative}
+.ticket-art .perf::before,.ticket-art .perf::after{content:'';position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--brand)}
+.ticket-art .perf::before{left:-12px}.ticket-art .perf::after{right:-12px}
+.ticket-art .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;color:#5d6b67;font-weight:500}
+.ticket-art .row b{color:#14211d}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.ticket-art{max-width:360px;margin:6px auto 0}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 data-t="heroTitle">歡迎來到慈濟合作社</h1>
+      <p data-t="heroSub">您符合資格領取一張 NT$100 數位購物抵用券。請先閱讀下方須知，到店結帳時再啟用。</p>
+    </div>
+    <div class="ticket-art" aria-hidden="true">
+      <div class="k" data-t="kind">數位購物抵用券</div>
+      <div class="amt"><span>NT$</span>100</div>
+      <div class="k">Tzu Chi Cooperative</div>
+      <div class="perf"></div>
+      <div class="row"><span data-t="validFor">有效時間</span><b data-t="oneHour">啟用後 60 分鐘</b></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:-28px;position:relative}
+.card{background:var(--card);border-radius:20px;padding:26px;box-shadow:0 10px 30px rgba(15,60,50,.08);border:1px solid var(--line)}
+.card h2{font-size:1.35rem;margin-bottom:16px}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rules li{padding-left:16px;border-left:3px solid var(--brand2)}
+.rules b{color:var(--brand2)}
+@media(max-width:760px){.main{grid-template-columns:1fr}}
+</style>
+<div class="wrap main">
+  <section class="card" aria-labelledby="rules-h">
+    <h2 id="rules-h" data-t="rulesTitle">重要須知</h2>
+    <ul class="rules">
+      <li data-t="r1" data-html>本抵用券<b>僅限參與本次活動的參加者</b>使用。</li>
+      <li data-t="r2" data-html>每位參加者<b>只能領取並使用一次</b>。</li>
+      <li data-t="r3" data-html>抵用券<b>啟用後一小時內有效</b>。</li>
+      <li data-t="r4" data-html>請<b>人已在店內、準備結帳時</b>才啟用。</li>
+    </ul>
+  </section>
+
+  <style>
+  .field label{display:block;font-weight:700;margin-bottom:6px}
+  .field input{width:100%;font-size:1.1rem;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+  .field input:focus,.btn:focus-visible,.chk input:focus-visible{outline:3px solid var(--soft);border-color:var(--brand2)}
+  .chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0;cursor:pointer}
+  .chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--brand);flex:none}
+  .btn{display:block;width:100%;min-height:54px;border-radius:14px;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:1.1rem;cursor:pointer}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.ghost{background:none;color:var(--muted);font-weight:700;margin-top:8px}
+  .err{background:light-dark(#fdecea,#3a1612);color:light-dark(#a52418,#ffb4a9);font-weight:700;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+  .warnbox{background:var(--warnbg);border:1.5px solid var(--warn);border-radius:16px;padding:20px;margin-bottom:6px}
+  .warnbox .big{font-size:1.5rem;font-weight:900;line-height:1.3;color:light-dark(#8a4b00,#ffc979)}
+  .warnbox p{margin:10px 0 0}
+  .who{font-size:1.6rem;font-weight:900;margin:0 0 14px}
+  .hint{color:var(--muted);font-size:.9rem;margin:12px 0 0}
+  [hidden]{display:none!important}
+  </style>
+  <section class="card" id="claim" aria-live="polite">
+    <form id="step1">
+      <h2 data-t="claimTitle">領取抵用券</h2>
+      <div class="field">
+        <label for="name" data-t="nameLabel">姓名</label>
+        <input id="name" name="name" autocomplete="name" data-tp="namePh" placeholder="請輸入您的姓名">
+      </div>
+      <label class="chk"><input type="checkbox" id="read"><span data-t="readRules">我已閱讀並了解須知</span></label>
+      <p class="err" id="err1" hidden></p>
+      <button class="btn" id="next" disabled data-t="next">下一步</button>
+      <p class="hint" data-t="nextHint">按下一步不會開始計時。</p>
+      <button type="button" class="btn ghost" id="mine-btn" hidden data-t="viewMine">查看我的抵用券</button>
+    </form>
+
+    <div id="step2" hidden>
+      <p class="who" id="who"></p>
+      <div class="warnbox">
+        <div class="big" data-t="warnBig">送出後，這張抵用券只在 1 小時內有效。</div>
+        <p data-t="warnText">倒數一開始就無法暫停、延長或重來。如果您還沒到店，請先不要送出。</p>
+      </div>
+      <label class="chk"><input type="checkbox" id="atstore"><span data-t="atStore">我現在已經在店內，準備結帳</span></label>
+      <button class="btn" id="submit" disabled data-t="submit">送出並啟用抵用券</button>
+      <button class="btn ghost" id="back" data-t="back">返回</button>
+    </div>
+  </section>
+</div>
+</main>
+
+<style>
+#voucher{min-height:100dvh;background:var(--lv,var(--brand2));transition:background .6s;padding-bottom:28px}
+#voucher.orange{--lv:var(--warn)}#voucher.red{--lv:var(--bad)}#voucher.over{--lv:#6f7976}
+.timer{color:#fff;text-align:center;padding:calc(16px + env(safe-area-inset-top)) 12px 20px}
+.timer .lbl{font-weight:700;letter-spacing:.06em;font-size:1rem;opacity:.92}
+.timer .num{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(5.5rem,31vw,12rem);line-height:1;font-variant-numeric:tabular-nums;margin:6px 0 10px}
+#voucher.red .num{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.7}}
+.timer .now{font-weight:700;display:flex;justify-content:center;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.timer .over{font-size:1.7rem;font-weight:900}
+.vt{max-width:480px;margin:0 auto;background:#fff;color:#14211d;border-radius:22px;padding:24px;box-shadow:0 14px 40px rgba(0,0,0,.2);position:relative;overflow:hidden;width:calc(100% - 28px)}
+.vt .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.vt .store{font-weight:900;font-size:1.2rem;color:var(--brand)}
+.vt .store small{display:block;font-family:Manrope,system-ui,sans-serif;font-weight:500;color:#5d6b67;font-size:.8rem}
+.vt .tag{background:#e4f1ec;color:var(--brand);font-weight:700;font-size:.8rem;border-radius:999px;padding:4px 10px;text-align:center;flex:0 1 auto}
+.vt .amt{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:4.4rem;line-height:1;color:var(--brand);margin:18px 0 6px}
+.vt .amt span{font-size:.36em;vertical-align:1.1em;margin-right:3px}
+.vt .nm{font-size:1.55rem;font-weight:900}
+.vt .perf{border-top:2px dashed #dfe5e1;margin:18px -24px;position:relative}
+.vt .perf::before,.vt .perf::after{content:'';position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--lv,var(--brand2))}
+.vt .perf::before{left:-12px}.vt .perf::after{right:-12px}
+.vt dl{margin:0;display:grid;gap:12px}
+.vt dt{font-size:.8rem;color:#5d6b67}
+.vt dd{margin:2px 0 0;font-weight:700}
+.vt .vid{font-family:Manrope,system-ui,sans-serif;font-size:1.5rem;letter-spacing:.04em}
+.vt.void{filter:grayscale(1)}
+.stamp{position:absolute;right:16px;top:44%;transform:rotate(-14deg);border:4px solid var(--bad);color:var(--bad);font-weight:900;font-size:1.8rem;padding:2px 14px;border-radius:10px}
+.vnote{color:#fff;text-align:center;font-size:.85rem;margin:16px 20px 0;opacity:.92}
+.vlang{text-align:center;margin-top:14px}.vlang button{background:none;border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;min-height:40px;padding:0 18px;font-weight:700;cursor:pointer}
+.vback{display:block;margin:16px auto 0;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;min-height:44px;padding:0 20px;font-weight:700;cursor:pointer}
+</style>
+<section id="voucher" hidden aria-live="polite">
+  <div class="timer">
+    <div id="t-live">
+      <div class="lbl" data-t="timeLeft">剩餘時間</div>
+      <div class="num" id="t-num" role="timer">60:00</div>
+      <div class="now"><span class="dot"></span><span data-t="nowIs">現在時間</span> <span id="t-now"></span></div>
+    </div>
+    <div id="t-over" hidden>
+      <div class="num">00:00</div>
+      <div class="over" data-t="expired">此抵用券已過期。</div>
+    </div>
+  </div>
+  <div class="vt" id="vt">
+    <div class="top">
+      <div class="store"><span data-t="store">慈濟合作社</span><small data-t="storeAlt">Tzu Chi Cooperative</small></div>
+      <div class="tag" data-t="kind">數位購物抵用券</div>
+    </div>
+    <div class="amt"><span>NT$</span>100</div>
+    <div class="nm" id="v-name"></div>
+    <div class="perf"></div>
+    <dl>
+      <div><dt data-t="vId">抵用券編號</dt><dd class="vid" id="v-id"></dd></div>
+      <div><dt data-t="vAct">啟用時間</dt><dd id="v-act"></dd></div>
+      <div><dt data-t="vExp">到期時間</dt><dd id="v-exp"></dd></div>
+    </dl>
+    <div class="stamp" id="v-stamp" hidden data-t="stampExpired">已過期</div>
+  </div>
+  <div class="vlang"><button id="v-lang"></button></div>
+  <p class="vnote" data-t="showStaff">請將此畫面出示給店員。重新整理不會重設計時。</p>
+  <button class="vback" id="v-home" data-t="toHome">回到首頁</button>
+</section>
+
+<style>
+.redeemed{padding:40px 0 30px}
+.redeemed .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.redeemed h2{font-size:1.5rem}
+.count{font-family:Manrope,system-ui,sans-serif;font-weight:800;color:var(--brand2);font-size:1.1rem}
+.rlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 18px;border-top:1px solid var(--line);align-items:center}
+.rlist li:first-child{border-top:0}
+.rlist .n{font-weight:800;font-size:1.05rem}
+.rlist .tm{color:var(--muted);font-size:.9rem}
+.chip{font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 10px;grid-row:span 2}
+.chip.on{background:var(--soft);color:var(--brand2)}
+.chip.off{background:light-dark(#eef0ef,#26302d);color:var(--muted)}
+.rlist .empty{display:block;color:var(--muted);text-align:center}
+.small{color:var(--muted);font-size:.8rem;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:22px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+</style>
+<section class="redeemed" id="redeemed">
+  <div class="wrap">
+    <div class="head"><h2 data-t="redeemedTitle">已兌換名單</h2><span class="count" id="r-count"></span></div>
+    <ul class="rlist" id="r-list"></ul>
+    <p class="small" id="mode-note"></p>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span><span data-t="store">慈濟合作社</span> · <span data-t="footer">合作社推廣活動</span></span>
+    <button id="reset" data-t="reset">重設示範資料</button>
+  </div>
+</footer>
+
+<script>
+{
+const HOUR = 60 * 60 * 1000;
+const T = {
+  zh: {
+    store: '慈濟合作社', storeAlt: 'Tzu Chi Cooperative', kind: '數位購物抵用券', heroTitle: '歡迎來到慈濟合作社',
+    heroSub: '您符合資格領取一張 NT$100 數位購物抵用券。請先閱讀下方須知，到店結帳時再啟用。',
+    validFor: '有效時間', oneHour: '啟用後 60 分鐘', rulesTitle: '重要須知',
+    r1: '本抵用券<b>僅限參與本次活動的參加者</b>使用。', r2: '每位參加者<b>只能領取並使用一次</b>。',
+    r3: '抵用券<b>啟用後一小時內有效</b>。', r4: '請<b>人已在店內、準備結帳時</b>才啟用。',
+    claimTitle: '領取抵用券', nameLabel: '姓名', namePh: '請輸入您的姓名', readRules: '我已閱讀並了解須知',
+    next: '下一步', nextHint: '按下一步不會開始計時。', enterName: '請輸入姓名。', viewMine: '查看我的抵用券',
+    notEligible: '很抱歉，您不符合本次活動的領券資格。', claimed: '此抵用券已經領取，無法重複使用。',
+    netErr: '網路連線失敗，請稍後再試一次。', working: '處理中…',
+    hello: n => `${n}，您好`, warnBig: '送出後，這張抵用券只在 1 小時內有效。',
+    warnText: '倒數一開始就無法暫停、延長或重來。如果您還沒到店，請先不要送出。',
+    atStore: '我現在已經在店內，準備結帳', submit: '送出並啟用抵用券', back: '返回',
+    timeLeft: '剩餘時間', nowIs: '現在時間', expired: '此抵用券已過期。', stampExpired: '已過期',
+    vId: '抵用券編號', vAct: '啟用時間', vExp: '到期時間',
+    showStaff: '請將此畫面出示給店員。重新整理不會重設計時。', toHome: '回到首頁',
+    redeemedTitle: '已兌換名單', count: (a, b) => `${a} / ${b} 人已兌換`, none: '目前還沒有人兌換。',
+    active: '使用中', over: '已過期', at: '兌換時間',
+    sharedNote: '名單即時更新，所有人看到的都一樣。', localNote: '示範模式：名單只記錄在這台裝置上。',
+    footer: '合作社推廣活動', reset: '重設示範資料', resetAsk: '再按一次確認重設', title: '慈濟合作社 NT$100 抵用券'
+  },
+  en: {
+    store: 'Tzu Chi Cooperative', storeAlt: '慈濟合作社', kind: 'Digital shopping voucher', heroTitle: 'Welcome to Tzu Chi Cooperative',
+    heroSub: 'You are eligible for one NT$100 digital shopping voucher. Read the notice below and activate it only when you are paying at the store.',
+    validFor: 'Valid for', oneHour: '60 minutes after activation', rulesTitle: 'Important notice',
+    r1: 'This voucher is <b>only for the participants of our activity</b>.', r2: 'Each participant can <b>claim and use it only once</b>.',
+    r3: 'The voucher is <b>valid for one hour after activation</b>.', r4: 'Activate it <b>only when you are at the store and ready to pay</b>.',
+    claimTitle: 'Claim your voucher', nameLabel: 'Name', namePh: 'Enter your name', readRules: 'I have read and understood the notice',
+    next: 'Next', nextHint: 'Pressing Next does not start the timer.', enterName: 'Please enter your name.', viewMine: 'View my voucher',
+    notEligible: 'Sorry, you are not eligible for this voucher.', claimed: 'This voucher has already been claimed and cannot be used again.',
+    netErr: 'Connection failed. Please try again.', working: 'Please wait…',
+    hello: n => `Hi ${n}`, warnBig: 'After you submit, this voucher is valid for only 1 hour.',
+    warnText: 'Once the countdown starts it cannot be paused, extended or restarted. If you are not at the store yet, do not submit.',
+    atStore: 'I am at the store now and ready to pay', submit: 'Submit and activate voucher', back: 'Back',
+    timeLeft: 'Time left', nowIs: 'Current time', expired: 'This voucher has expired.', stampExpired: 'EXPIRED',
+    vId: 'Voucher ID', vAct: 'Activated', vExp: 'Expires',
+    showStaff: 'Show this screen to the cashier. Refreshing will not reset the timer.', toHome: 'Back to home',
+    redeemedTitle: 'Redeemed', count: (a, b) => `${a} of ${b} redeemed`, none: 'Nobody has redeemed yet.',
+    active: 'Active', over: 'Expired', at: 'Redeemed at',
+    sharedNote: 'This list updates live and is the same for everyone.', localNote: 'Demo mode: this list is saved on this device only.',
+    footer: 'Cooperative promotion activity', reset: 'Reset demo data', resetAsk: 'Tap again to confirm reset', title: 'Tzu Chi Cooperative NT$100 voucher'
+  }
+};
+
+const $ = id => document.getElementById(id);
+const mem = {};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return k in mem ? mem[k] : d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { mem[k] = v; } },
+  del(k) { try { localStorage.removeItem(k); } catch { delete mem[k]; } }
+};
+const key = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+const pad = n => String(n).padStart(2, '0');
+
+// ---------- data: shared database, or one-phone demo ----------
+const CFG = window.VOUCHER_CONFIG || {};
+const SHARED = !!(CFG.SUPABASE_URL && CFG.SUPABASE_KEY && window.supabase);
+let api;
+if (SHARED) {
+  const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, { auth: { persistSession: false } });
+  const rpc = async (fn, args) => { const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data; };
+  api = {
+    claim: name => rpc('claim_voucher', { p_name: name }),
+    check: name => rpc('check_name', { p_name: name }),
+    list: () => rpc('list_claims', {}),
+    mine: (name, id) => rpc('my_voucher', { p_name: name, p_id: id })
+  };
+} else {
+  const NAMES = ['Valerie', 'Dian', 'Nichelle', 'Jupan', 'Sukay'];
+  const all = () => store.get('tcv_claims2', {});
+  const iso = ms => new Date(ms).toISOString();
+  api = {
+    async claim(name) {
+      const n = NAMES.find(x => key(x) === key(name));
+      if (!n) return { result: 'NOT_ELIGIBLE', now: iso(Date.now()) };
+      const c = all();
+      if (c[key(n)]) return { result: 'CLAIMED', now: iso(Date.now()) };
+      const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+      c[key(n)] = { name: n, id: 'TC-' + Array.from({ length: 6 }, () => A[Math.floor(Math.random() * A.length)]).join(''), at: iso(Date.now()) };
+      store.set('tcv_claims2', c);
+      return { result: 'OK', claim: c[key(n)], now: iso(Date.now()) };
+    },
+    async check(name) {
+      const n = NAMES.find(x => key(x) === key(name)), iso2 = iso(Date.now());
+      if (!n) return { result: 'NOT_ELIGIBLE', now: iso2 };
+      return { result: all()[key(n)] ? 'CLAIMED' : 'ELIGIBLE', name: n, now: iso2 };
+    },
+    async list() { return { rows: Object.values(all()).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)), total: NAMES.length, now: iso(Date.now()) }; },
+    async mine(name, id) { const c = all()[key(name)]; return { claim: c && c.id === id ? c : null, now: iso(Date.now()) }; }
+  };
+}
+
+// Server clock: the server's time at a known moment, then a monotonic timer.
+let sync = { server: Date.now(), perf: performance.now() };
+const setSync = iso => { if (iso) sync = { server: Date.parse(iso), perf: performance.now() }; };
+const now = () => sync.server + (performance.now() - sync.perf);
+
+let lang = store.get('tcv_lang', 'zh');
+let pending = null, showing = null, tickId = 0, lastList = null;
+const t = k => T[lang][k];
+const fmt = ms => new Intl.DateTimeFormat(lang === 'zh' ? 'zh-TW' : 'en-GB', {
+  timeZone: 'Asia/Taipei', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+}).format(ms);
+const fmtClock = ms => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(ms);
+
+function applyLang() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant-TW' : 'en';
+  document.title = t('title');
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const v = t(el.dataset.t);
+    if (typeof v !== 'string') return;
+    if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
+  });
+  document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
+  $('lang-zh').setAttribute('aria-pressed', lang === 'zh');
+  $('lang-en').setAttribute('aria-pressed', lang === 'en');
+  $('v-lang').textContent = lang === 'zh' ? 'English' : '中文';
+  $('mode-note').textContent = SHARED ? t('sharedNote') : t('localNote');
+  $('reset').hidden = SHARED;
+  if (pending) $('who').textContent = t('hello')(pending);
+  if (!$('err1').hidden && $('err1').dataset.k) $('err1').textContent = t($('err1').dataset.k);
+  drawList();
+  if (showing) renderVoucher();
+}
+function setLang(l) { lang = l; store.set('tcv_lang', l); applyLang(); }
+function showErr(k) { const e = $('err1'); e.dataset.k = k; e.textContent = t(k); e.hidden = false; }
+function busy(btn, on) { btn.disabled = on; btn.textContent = on ? t('working') : t(btn.dataset.t); }
+
+// ---------- redeemed list (everyone) ----------
+async function refreshList() {
+  try { const d = await api.list(); setSync(d.now); lastList = d; drawList(); } catch { /* keep last list */ }
+}
+function drawList() {
+  const ul = $('r-list');
+  if (!lastList) { $('r-count').textContent = ''; ul.replaceChildren(); return; }
+  const rows = lastList.rows || [];
+  $('r-count').textContent = t('count')(rows.length, lastList.total);
+  ul.replaceChildren();
+  if (!rows.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = t('none'); ul.append(li); return; }
+  for (const r of rows) {
+    const at = Date.parse(r.at), live = now() < at + HOUR;
+    const li = document.createElement('li');
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = r.name;
+    const chip = document.createElement('span'); chip.className = 'chip ' + (live ? 'on' : 'off'); chip.textContent = live ? t('active') : t('over');
+    const tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = `${t('at')} ${fmt(at)} · ${r.id}`;
+    li.append(n, chip, tm); ul.append(li);
+  }
+}
+
+// ---------- voucher screen ----------
+function renderVoucher() {
+  const r = showing; if (!r) return;
+  const at = Date.parse(r.at);
+  $('v-name').textContent = r.name; $('v-id').textContent = r.id;
+  $('v-act').textContent = fmt(at); $('v-exp').textContent = fmt(at + HOUR);
+  tick();
+}
+function tick() {
+  const r = showing; if (!r) return;
+  const left = Date.parse(r.at) + HOUR - now(), v = $('voucher'), over = left <= 0;
+  v.classList.toggle('orange', !over && left < 10 * 60000 && left >= 5 * 60000);
+  v.classList.toggle('red', !over && left < 5 * 60000);
+  v.classList.toggle('over', over);
+  $('t-live').hidden = over; $('t-over').hidden = !over;
+  $('v-stamp').hidden = !over; $('vt').classList.toggle('void', over);
+  if (!over) {
+    const s = Math.ceil(left / 1000);
+    $('t-num').textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+    $('t-now').textContent = fmtClock(now());
+  }
+}
+function openVoucher(r) {
+  showing = r; store.set('tcv_mine2', { name: r.name, id: r.id });
+  document.querySelector('header').hidden = true; $('home').hidden = true; $('redeemed').hidden = true; document.querySelector('footer').hidden = true;
+  $('voucher').hidden = false; window.scrollTo(0, 0);
+  renderVoucher(); clearInterval(tickId); tickId = setInterval(tick, 250);
+}
+function closeVoucher() {
+  showing = null; clearInterval(tickId);
+  document.querySelector('header').hidden = false; $('voucher').hidden = true; $('home').hidden = false; $('redeemed').hidden = false; document.querySelector('footer').hidden = false;
+  resetForm(); updateMineBtn(); refreshList(); window.scrollTo(0, 0);
+}
+function resetForm() {
+  pending = null; $('step1').hidden = false; $('step2').hidden = true; $('err1').hidden = true;
+  $('atstore').checked = false; $('submit').disabled = true;
+}
+function updateMineBtn() { $('mine-btn').hidden = !store.get('tcv_mine2', null); }
+async function openMine() {
+  const m = store.get('tcv_mine2', null); if (!m) return;
+  try {
+    const d = await api.mine(m.name, m.id); setSync(d.now);
+    if (d.claim) openVoucher(d.claim); else { store.del('tcv_mine2'); updateMineBtn(); }
+  } catch { showErr('netErr'); }
+}
+
+// ---------- events ----------
+$('lang-zh').addEventListener('click', () => setLang('zh'));
+$('lang-en').addEventListener('click', () => setLang('en'));
+$('v-lang').addEventListener('click', () => setLang(lang === 'zh' ? 'en' : 'zh'));
+const syncNext = () => { $('next').disabled = !$('read').checked; };
+$('read').addEventListener('change', syncNext);
+$('name').addEventListener('input', () => { $('err1').hidden = true; });
+$('mine-btn').addEventListener('click', openMine);
+
+$('step1').addEventListener('submit', async e => {
+  e.preventDefault();
+  const raw = $('name').value.trim();
+  if (!raw) return showErr('enterName');
+  // Check the name on the server before the warning step.
+  busy($('next'), true);
+  let d;
+  try { d = await api.check(raw); setSync(d.now); }
+  catch { return showErr('netErr'); }
+  finally { busy($('next'), false); syncNext(); }
+  if (d.result === 'NOT_ELIGIBLE') return showErr('notEligible');
+  if (d.result === 'CLAIMED') { refreshList(); return showErr('claimed'); }
+  pending = d.name || raw;
+  $('who').textContent = t('hello')(pending);
+  $('step1').hidden = true; $('step2').hidden = false; $('err1').hidden = true;
+});
+$('atstore').addEventListener('change', () => { $('submit').disabled = !$('atstore').checked; });
+$('back').addEventListener('click', resetForm);
+$('submit').addEventListener('click', async () => {
+  if (!pending) return;
+  busy($('submit'), true);
+  let d;
+  try { d = await api.claim(pending); setSync(d.now); }
+  catch { busy($('submit'), false); resetForm(); return showErr('netErr'); }
+  busy($('submit'), false);
+  if (d.result === 'OK') { refreshList(); return openVoucher(d.claim); }
+  resetForm();
+  showErr(d.result === 'NOT_ELIGIBLE' ? 'notEligible' : 'claimed');
+  refreshList();
+});
+$('v-home').addEventListener('click', closeVoucher);
+
+let armed = false;
+$('reset').addEventListener('click', () => {
+  if (!armed) { armed = true; $('reset').textContent = t('resetAsk'); setTimeout(() => { armed = false; $('reset').textContent = t('reset'); }, 3000); return; }
+  store.del('tcv_claims2'); store.del('tcv_mine2'); armed = false; closeVoucher();
+});
+
+setInterval(() => { if (!showing && document.visibilityState === 'visible') refreshList(); }, 5000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') showing ? openMine() : refreshList(); });
+
+applyLang(); syncNext(); updateMineBtn(); refreshList();
+// Reopening the site on the same phone goes straight back to this phone's voucher.
+if (store.get('tcv_mine2', null)) openMine();
+}
+</script>
+</body>
+</html>

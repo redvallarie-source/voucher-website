@@ -1,0 +1,26 @@
+TZU CHI COOPERATIVE VOUCHER - SHARED VERSION
+
+1) DATABASE (Supabase, free)
+   - Sign up at https://supabase.com and click "New project".
+   - Open SQL Editor > New query, paste ALL of setup.sql, click Run.
+   - Open Project Settings > API (or API Keys). Copy:
+       Project URL          (looks like https://abcd.supabase.co)
+       anon / publishable key
+   - Open index.html in a text editor, find VOUCHER_CONFIG near the top,
+     and paste them between the quotes:
+       SUPABASE_URL: 'https://abcd.supabase.co',
+       SUPABASE_KEY: 'eyJ...'
+     (The anon/publishable key is meant to be public. Never use the
+      service_role / secret key.)
+
+2) PUT IT ONLINE (Netlify, free)
+   - Go to https://app.netlify.com/drop
+   - Drag this whole folder (with index.html inside) onto the page.
+   - Create a free account when it asks, so the link does not expire.
+   - Share the link it gives you (something.netlify.app).
+
+3) DURING THE EVENT (Supabase > SQL Editor)
+   See who claimed:      select name, voucher_id, claimed_at from public.claims order by claimed_at;
+   Let one person again: delete from public.claims where name = 'Jupan';
+   Clear everything:     delete from public.claims;
+   Add a name:           insert into public.eligible values (public.nk('Budi'), 'Budi');
